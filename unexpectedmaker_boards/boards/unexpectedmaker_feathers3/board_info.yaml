@@ -1,0 +1,5 @@
+board: unexpectedmaker_feathers3
+chip: esp32s3
+version: 1.0.0
+description: "FeatherS3 (P7/P8 STEMMA wiring)"
+manufacturer: Unexpected Maker

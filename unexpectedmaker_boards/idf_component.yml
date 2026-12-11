@@ -1,0 +1,19 @@
+version: 0.1.0
+description: Unexpected Maker ESP32-S3 board definitions for ESP Board Manager
+url: https://github.com/UnexpectedMaker/esp32s3/tree/main/unexpectedmaker_boards
+repository: https://github.com/UnexpectedMaker/esp32s3.git
+repository_info:
+  path: unexpectedmaker_boards
+documentation: https://github.com/UnexpectedMaker/esp32s3/blob/main/unexpectedmaker_boards/README.md
+license: MIT
+tags:
+  - board_manager
+  - esp_board_manager
+  - boards
+  - unexpectedmaker
+targets:
+  - esp32s3
+dependencies:
+  espressif/esp_board_manager:
+    version: "^0.7.6"
+    require: public

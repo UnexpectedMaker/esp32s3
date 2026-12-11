@@ -1,0 +1,33 @@
+# Schematic: schematics/schematic-nanos3.pdf
+# Pin mapping: Pinout Cards/NanoS3_Pin_Reference.png
+peripherals:
+  # Main I2C bus (SDA IO8, SCL IO9).
+  - name: i2c_main
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 8
+        scl: 9
+      enable_internal_pullup: true
+
+  # Header SPI bus. The attached SPI device defines its own CS pin.
+  - name: spi_main
+    type: spi
+    role: master
+    config:
+      spi_bus_config:
+        spi_port: SPI2_HOST
+        sclk_io_num: 36
+        mosi_io_num: 35
+        miso_io_num: 37
+
+  # WS2812B VDD is driven by GPIO42 (MTMS).
+  - name: gpio_pixel_power
+    type: gpio
+    role: io
+    config:
+      pin: 42
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0

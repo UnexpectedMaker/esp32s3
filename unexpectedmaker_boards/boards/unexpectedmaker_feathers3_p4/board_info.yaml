@@ -1,0 +1,5 @@
+board: unexpectedmaker_feathers3_p4
+chip: esp32s3
+version: 1.0.0
+description: "FeatherS3 (P4 shared STEMMA bus)"
+manufacturer: Unexpected Maker

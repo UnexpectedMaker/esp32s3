@@ -1,0 +1,30 @@
+# Schematic: series_d/schematics/schematic-edges3d-p1.pdf
+# Pin mapping: series_d/pinout_cards/edges3d_pinout.jpg
+peripherals:
+  # Main I2C bus shared by the MAX17048 and FXL6408.
+  - name: i2c_main
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 8
+        scl: 9
+      enable_internal_pullup: false
+
+  # MAX17048 active-low ALERT output.
+  - name: gpio_fuel_gauge_alert
+    type: gpio
+    role: io
+    config:
+      pin: 6
+      mode: GPIO_MODE_INPUT
+
+  # RF switch selects the on-board antenna at 0 and u.FL at 1.
+  - name: gpio_antenna_select
+    type: gpio
+    role: io
+    config:
+      pin: 38
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0

@@ -1,0 +1,24 @@
+# Schematic: series_d/schematics/schematic-edges3d-p1.pdf
+devices:
+  - name: antenna_select
+    type: gpio_ctrl
+    config:
+      active_level: 1
+      default_level: 0
+      init_level: 0
+    peripherals:
+      - gpio_name: gpio_antenna_select
+
+  - name: fuel_gauge
+    type: custom
+    chip: max17048
+    init_skip: false
+    dependencies:
+      um_max17048:
+        path: "${BOARD_PATH}/../../components/um_max17048"
+        require: public
+    config:
+      i2c_addr: 0x36
+      scl_speed_hz: 100000
+    peripherals:
+      - name: i2c_main

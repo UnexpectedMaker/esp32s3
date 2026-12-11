@@ -1,0 +1,97 @@
+# Schematic: series_d/schematics/schematic-feathers3d-p1.pdf
+# Pin mapping: series_d/pinout_cards/feathers3d_pinout.jpg
+peripherals:
+  # Main I2C bus with on-board pull-ups and the MAX17048.
+  - name: i2c_main
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 8
+        scl: 9
+      enable_internal_pullup: false
+
+  # Vertical STEMMA connector powered by LDO2.
+  - name: i2c_stemma2
+    type: i2c
+    role: master
+    init_skip: true
+    config:
+      port: 1
+      pins:
+        sda: 16
+        scl: 15
+      enable_internal_pullup: false
+
+  # Header SPI bus. The attached SPI device defines its own CS pin.
+  - name: spi_main
+    type: spi
+    role: master
+    config:
+      spi_bus_config:
+        spi_port: SPI2_HOST
+        sclk_io_num: 36
+        mosi_io_num: 35
+        miso_io_num: 37
+
+  # BOOT switch pulls IO0 to ground.
+  - name: gpio_boot
+    type: gpio
+    role: io
+    config:
+      pin: 0
+      mode: GPIO_MODE_INPUT
+      pull_up: true
+
+  # GPIO39 (MTCK) gates LDO2 / 3V3_2.
+  - name: gpio_ldo2_en
+    type: gpio
+    role: io
+    config:
+      pin: 39
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  # Blue LED anode is driven by IO13.
+  - name: gpio_blue_led
+    type: gpio
+    role: io
+    config:
+      pin: 13
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  # VBUS presence through the USB voltage divider.
+  - name: gpio_vbus_sense
+    type: gpio
+    role: io
+    config:
+      pin: 34
+      mode: GPIO_MODE_INPUT
+
+  # GPIO4 / ADC1 CH3 reads the ALS-PT19 sensor.
+  - name: adc_ambient_light
+    type: adc
+    role: oneshot
+    config:
+      unit_id: ADC_UNIT_1
+      atten: ADC_ATTEN_DB_12
+      channel_id: 3
+
+  # MAX17048 active-low ALERT output.
+  - name: gpio_fuel_gauge_alert
+    type: gpio
+    role: io
+    config:
+      pin: 2
+      mode: GPIO_MODE_INPUT
+
+  # RF switch selects the on-board antenna at 0 and u.FL at 1.
+  - name: gpio_antenna_select
+    type: gpio
+    role: io
+    config:
+      pin: 41
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0

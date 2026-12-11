@@ -1,0 +1,5 @@
+board: unexpectedmaker_nanos3
+chip: esp32s3
+version: 1.0.0
+description: "NanoS3"
+manufacturer: Unexpected Maker
