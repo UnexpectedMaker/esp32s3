@@ -1,0 +1,5 @@
+board: unexpectedmaker_feathers3d
+chip: esp32s3
+version: 1.0.0
+description: "FeatherS3[D]"
+manufacturer: Unexpected Maker

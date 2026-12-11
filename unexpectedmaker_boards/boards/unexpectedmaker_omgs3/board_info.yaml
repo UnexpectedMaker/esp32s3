@@ -1,0 +1,5 @@
+board: unexpectedmaker_omgs3
+chip: esp32s3
+version: 1.0.0
+description: "OMGS3"
+manufacturer: Unexpected Maker

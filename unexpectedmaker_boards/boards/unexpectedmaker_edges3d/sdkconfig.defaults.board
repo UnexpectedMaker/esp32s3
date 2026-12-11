@@ -1,0 +1,4 @@
+# ESP32-S3-PICO and the vendor EdgeS3[D] flash specification.
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+# PSRAM mode is left to the application (see the EdgeS3[D] notes in README.md).

@@ -1,0 +1,49 @@
+# Schematic: schematics/schematic-omgs3.pdf
+# Pin mapping: Pinout Cards/OMGS3_Pin_Reference.png
+peripherals:
+  # Main I2C bus with on-board pull-ups and the MAX17048.
+  - name: i2c_main
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 8
+        scl: 9
+      enable_internal_pullup: false
+
+  # Header SPI bus. The attached SPI device defines its own CS pin.
+  - name: spi_main
+    type: spi
+    role: master
+    config:
+      spi_bus_config:
+        spi_port: SPI2_HOST
+        sclk_io_num: 4
+        mosi_io_num: 6
+        miso_io_num: 5
+
+  # WS2812B VDD is driven directly by GPIO34.
+  - name: gpio_pixel_power
+    type: gpio
+    role: io
+    config:
+      pin: 34
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  # VBUS presence through the USB voltage divider.
+  - name: gpio_vbus_sense
+    type: gpio
+    role: io
+    config:
+      pin: 33
+      mode: GPIO_MODE_INPUT
+
+  # MAX17048 active-low ALERT output.
+  - name: gpio_fuel_gauge_alert
+    type: gpio
+    role: io
+    config:
+      pin: 21
+      mode: GPIO_MODE_INPUT

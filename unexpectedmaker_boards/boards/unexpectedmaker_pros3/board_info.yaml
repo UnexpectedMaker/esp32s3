@@ -1,0 +1,5 @@
+board: unexpectedmaker_pros3
+chip: esp32s3
+version: 1.0.0
+description: "ProS3"
+manufacturer: Unexpected Maker

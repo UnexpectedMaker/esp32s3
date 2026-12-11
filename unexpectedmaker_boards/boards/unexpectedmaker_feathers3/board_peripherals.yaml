@@ -1,0 +1,82 @@
+# Schematic: schematics/schematic-feathers3_p7.pdf and schematic-feathers3_p8.pdf
+# Pin mapping: Pinout Cards/FeatherS3_Pin_Reference.png
+peripherals:
+  # Main I2C bus (SDA IO8, SCL IO9).
+  - name: i2c_main
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 8
+        scl: 9
+      enable_internal_pullup: true
+
+  # Vertical STEMMA connector powered by LDO2.
+  - name: i2c_stemma2
+    type: i2c
+    role: master
+    init_skip: true
+    config:
+      port: 1
+      pins:
+        sda: 16
+        scl: 15
+      enable_internal_pullup: false
+
+  # Header SPI bus. The attached SPI device defines its own CS pin.
+  - name: spi_main
+    type: spi
+    role: master
+    config:
+      spi_bus_config:
+        spi_port: SPI2_HOST
+        sclk_io_num: 36
+        mosi_io_num: 35
+        miso_io_num: 37
+
+  # BOOT switch pulls IO0 to ground.
+  - name: gpio_boot
+    type: gpio
+    role: io
+    config:
+      pin: 0
+      mode: GPIO_MODE_INPUT
+      pull_up: true
+
+  # GPIO39 (MTCK) gates LDO2 / 3V3_2.
+  - name: gpio_ldo2_en
+    type: gpio
+    role: io
+    config:
+      pin: 39
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  # Blue LED anode is driven by IO13.
+  - name: gpio_blue_led
+    type: gpio
+    role: io
+    config:
+      pin: 13
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  # VBUS presence through the USB voltage divider.
+  - name: gpio_vbus_sense
+    type: gpio
+    role: io
+    config:
+      pin: 34
+      mode: GPIO_MODE_INPUT
+
+  # GPIO2 (VBAT / ADC1 CH1) and GPIO4 (ALS-PT19 / ADC1 CH3) share ADC1.
+  - name: adc_sense
+    type: adc
+    role: continuous
+    config:
+      unit_id: ADC_UNIT_1
+      atten: ADC_ATTEN_DB_12
+      channel_list: [1, 3]
+      bit_width: ADC_BITWIDTH_12
+      sample_freq_hz: 2000

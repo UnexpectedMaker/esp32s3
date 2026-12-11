@@ -1,0 +1,5 @@
+board: unexpectedmaker_tinys3d
+chip: esp32s3
+version: 1.0.0
+description: "TinyS3[D]"
+manufacturer: Unexpected Maker

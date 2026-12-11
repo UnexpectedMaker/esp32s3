@@ -1,0 +1,48 @@
+# Schematic: schematics/schematic-feathers3-neo.pdf
+devices:
+  - name: boot_button
+    type: button
+    sub_type: gpio
+    config:
+      active_level: 0
+    peripherals:
+      - gpio_name: gpio_boot
+
+  - name: ldo2_power
+    type: power_ctrl
+    sub_type: gpio
+    peripherals:
+      - gpio_name: gpio_ldo2_en
+        active_level: 1
+
+  - name: rgb_led
+    type: led_strip
+    sub_type: rmt
+    chip: ws2812b
+    power_ctrl_device: ldo2_power
+    config:
+      strip_gpio_num: 40
+      max_leds: 1
+      led_model: LED_MODEL_WS2812
+      color_component_format: LED_STRIP_COLOR_COMPONENT_FMT_RGB
+
+  # The shipping NeoPixel helper uses the same one-wire protocol for both chains.
+  - name: rgb_matrix
+    type: led_strip
+    sub_type: rmt
+    chip: sk1010
+    power_ctrl_device: ldo2_power
+    config:
+      strip_gpio_num: 16
+      max_leds: 49
+      led_model: LED_MODEL_WS2812
+      color_component_format: LED_STRIP_COLOR_COMPONENT_FMT_RGB
+
+  - name: blue_led
+    type: gpio_ctrl
+    config:
+      active_level: 1
+      default_level: 0
+      init_level: 0
+    peripherals:
+      - gpio_name: gpio_blue_led
